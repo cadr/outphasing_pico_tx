@@ -1,0 +1,14 @@
+[tools]
+cmake = "4.4.5"
+ninja = "1.13.2"
+# Arm GNU Toolchain, Apple Silicon macOS build.
+"http:arm-none-eabi-gcc" = { version = "15.2.rel1", url = "https://developer.arm.com/-/media/Files/downloads/gnu/{{version}}/binrel/arm-gnu-toolchain-{{version}}-darwin-arm64-arm-none-eabi.tar.xz", checksum = "sha256:1938a84b7105c192e3fb4fa5e893ba25f425f7ddab40515ae608cd40f68669a8", strip_components = 1, bin_path = "bin" }
+# Prebuilt picotool matching Pico SDK 2.3.1; CMake finds it through PATH.
+"github:raspberrypi/pico-sdk-tools" = { version = "v2.3.1-0", asset_pattern = "picotool-*-mac.zip", bin_path = "picotool" }
+
+[env]
+PICO_SDK_PATH = "{{config_root}}/.deps/pico-sdk"
+
+[tasks.setup]
+description = "Install the pinned toolchain and fetch Pico SDK 2.3.1 into .deps/pico-sdk"
+run = ["mise install", "scripts/setup_sdk.sh"]
